@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Nature Photography</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background: #f5f7fa;
+            --text-color: #2c3e50;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro {
+            text-align: center;
+            padding: 3rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .photo-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-info {
+            padding: 1.5rem;
+        }
+
+        .photo-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .photo-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <div class="container">
+            <h1>Nature's Beauty</h1>
+            <p>Exploring the wonders of our natural world</p>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="intro">
+            <div class="container">
+                <h2>Discover the Beauty of Nature</h2>
+                <p>This website demonstrates the WCAG principle of <strong>Perceivable</strong> by providing text alternatives for non-text content, proper contrast ratios, and responsive design.</p>
+            </div>
+        </section>
+
+        <section aria-labelledby="gallery-heading" class="gallery container">
+            <h2 id="gallery-heading" class="sr-only">Nature Photography Gallery</h2>
+            
+            <article class="photo-card">
+                <img 
+                    src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                    alt="Serene forest path surrounded by tall green trees with sunlight filtering through the leaves"
+                    loading="lazy"
+                >
+                <div class="photo-info">
+                    <h3>Forest Path</h3>
+                    <p>A peaceful trail winding through a lush green forest, with sunlight creating beautiful patterns on the ground.</p>
+                </div>
+            </article>
+
+            <article class="photo-card">
+                <img 
+                    src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                    alt="Majestic mountain range with a clear blue lake in the foreground reflecting the peaks"
+                    loading="lazy"
+                >
+                <div class="photo-info">
+                    <h3>Mountain Reflection</h3>
+                    <p>Stunning view of snow-capped mountains perfectly mirrored in the still waters of an alpine lake.</p>
+                </div>
+            </article>
+
+            <article class="photo-info">
+                <img 
+                    src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                    alt="Breathtaking waterfall cascading down mossy rocks surrounded by vibrant green vegetation"
+                    loading="lazy"
+                >
+                <div class="photo-info">
+                    <h3>Waterfall Oasis</h3>
+                    <p>Powerful waterfall surrounded by lush greenery, creating a refreshing natural paradise.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Nature's Beauty. All rights reserved.</p>
+            <p>This website follows WCAG 2.1 Perceivable guidelines.</p>
+        </div>
+    </footer>
+</body>
+</html>
